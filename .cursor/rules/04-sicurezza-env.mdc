@@ -1,0 +1,12 @@
+---
+description: Zero segreti hardcoded, tutto in .env, .env.example sempre aggiornato
+alwaysApply: true
+---
+
+# Sicurezza e .env
+
+- Zero segreti hardcoded nel codice o nei commit
+- Tutti i segreti in `.env` (mai committato)
+- Genera con `openssl rand -hex 32` o `openssl rand -base64 32` (APP_KEY)
+- Mantieni `.env.example` aggiornato con placeholder `CHANGE_ME`
+- Sentry opzionale via `SENTRY_LARAVEL_DSN`

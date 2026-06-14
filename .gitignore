@@ -1,0 +1,37 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Backend (Laravel)
+backend/vendor/
+backend/node_modules/
+backend/.env
+backend/storage/*.key
+backend/public/hot
+backend/public/build/
+backend/bootstrap/cache/*.php
+!backend/bootstrap/cache/.gitkeep
+
+# Python (MkDocs)
+.venv/
+site/
+__pycache__/
+
+# Temp
+*.log
+tmp/
+.temp/
+
+# Docker volumes (local)
+postgres_data/

@@ -1,0 +1,12 @@
+---
+description: Stack, modularità, mai toccare il core backend/
+alwaysApply: true
+---
+
+# Architettura Ez Factory OS
+
+- Stack: Laravel 12 + PostgreSQL 17 + Octane/RoadRunner + Reverb (opzionale)
+- Core OpenMES in `backend/` — **MAI modificare**
+- Personalizzazioni solo in `modules/` e `connectors/`
+- Connettori = microservizi Node esterni, config via `.env`, avvio opzionale
+- Deploy: Docker Compose locale, Coolify in produzione (proxy/HTTPS gestiti da Coolify)

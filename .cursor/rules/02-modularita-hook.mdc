@@ -1,0 +1,12 @@
+---
+description: Come creare un modulo, hook ammessi, divieto modifiche core
+alwaysApply: true
+---
+
+# Modularità e hook
+
+- Modulo = `modules/NomeModulo/` con `module.json` (campo `provider`) + ServiceProvider
+- Estendere SOLO via: `Event::listen(App\Events\*)`, `MenuRegistry`, `loadRoutesFrom/loadViewsFrom/loadMigrationsFrom`
+- **Vietato** modificare qualsiasi file in `backend/`
+- Prima di usare un hook, verifica che l'evento sia dispatchato dal core
+- Non dipendere da `WidgetRegistry` (non supportata dalla dashboard React)

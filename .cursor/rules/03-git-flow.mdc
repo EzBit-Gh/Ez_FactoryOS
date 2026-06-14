@@ -1,0 +1,11 @@
+---
+description: Branch main/staging/dev/feature, flusso, push vietato su main/staging
+alwaysApply: true
+---
+
+# Git flow
+
+- `main` = produzione | `staging` = pre-prod | `dev` = integrazione | `feature/*` = temporanei
+- Flusso: `feature/*` → `dev` → `staging` → `main`
+- Push diretto su `main`/`staging` bloccato dal pre-push hook
+- `dev` libero per velocità; PR consigliata verso staging/main (non obbligatoria)

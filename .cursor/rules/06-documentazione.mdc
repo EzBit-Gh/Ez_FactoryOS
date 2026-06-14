@@ -1,0 +1,12 @@
+---
+description: Docs in italiano, MkDocs strict, aggiornare docs quando si aggiunge un modulo
+globs: docs/**
+alwaysApply: false
+---
+
+# Documentazione
+
+- Docs in italiano, in `docs/`
+- Verifica con `mkdocs build --strict` prima di merge
+- Aggiorna `docs/` e `CHANGELOG.md` quando aggiungi o modifichi un modulo
+- Deploy automatico su GitHub Pages al merge su `main`

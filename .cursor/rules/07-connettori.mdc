@@ -1,0 +1,13 @@
+---
+description: Connettori in connectors/, config via env, endpoint /health, avvio opzionale
+globs: connectors/**
+alwaysApply: false
+---
+
+# Connettori I4.0
+
+- Microservizi Node in `connectors/<nome>/`
+- Configurazione solo via variabili d'ambiente
+- Ogni connettore espone endpoint `/health`
+- Avvio opzionale dietro profilo Docker (non partono di default)
+- Stato attuale: solo predisposizione docs + `.env.example`

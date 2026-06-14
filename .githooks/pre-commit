@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+fail=0
+for f in $(git diff --cached --name-only --diff-filter=ACM); do
+  case "$f" in *.env.example|*.md|*.mdc|.githooks/*) continue ;; esac
+  [ -f "$f" ] || continue
+  grep -nE -- '-----BEGIN ([A-Z ]+ )?PRIVATE KEY-----' "$f" >/dev/null && { echo "[pre-commit] chiave privata in $f"; fail=1; }
+  grep -nE 'AKIA[0-9A-Z]{16}' "$f" >/dev/null && { echo "[pre-commit] AWS key in $f"; fail=1; }
+  if grep -nE '(secret|token|api[_-]?key|password|passwd)[[:space:]]*[:=][[:space:]]*["'"'"'][^"'"'"']{8,}' "$f" \
+       | grep -vE '\$\{[A-Za-z_]' | grep -vE 'env\(' \
+       | grep -viE 'CHANGE_ME|example|your[_-]|placeholder|xxxx' >/dev/null; then
+    echo "[pre-commit] possibile segreto hardcoded in $f"; fail=1
+  fi
+done
+[ "$fail" -eq 0 ] || { echo "Commit bloccato: usa .env. Override (sconsigliato): git commit --no-verify"; exit 1; }

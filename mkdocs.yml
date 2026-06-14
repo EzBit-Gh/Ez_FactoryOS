@@ -1,0 +1,12 @@
+site_name: Ez Factory OS
+site_description: MES per produzione agricola basato su OpenMES
+theme:
+  name: material
+  language: it
+nav:
+  - Home: index.md
+  - Architettura: architettura.md
+  - Moduli: moduli.md
+  - Connettori: connettori.md
+  - Deploy (Coolify): deploy-coolify.md
+  - Aggiornare OpenMES: aggiornare-openmes.md

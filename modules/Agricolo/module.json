@@ -1,0 +1,12 @@
+{
+  "name": "Agricolo",
+  "display_name": "Agricolo",
+  "description": "Tracciabilita lotti: registra il lotto/raccolto al completamento di un work order.",
+  "version": "0.1.0",
+  "author": "EzBit",
+  "provider": "Modules\\Agricolo\\Providers\\AgricoloServiceProvider",
+  "hooks": [
+    "WorkOrder\\WorkOrderCompleted"
+  ],
+  "requires": []
+}

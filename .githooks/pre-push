@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+protected="main staging"
+zero="0000000000000000000000000000000000000000"
+while read -r local_ref local_sha remote_ref remote_sha; do
+  branch="${remote_ref#refs/heads/}"
+  for p in $protected; do
+    if [ "$branch" = "$p" ]; then
+      if [ "$remote_sha" = "$zero" ]; then echo "[pre-push] primo push su '$p' consentito (bootstrap)."; continue; fi
+      echo "[pre-push] push diretto su '$p' bloccato. Flusso: feature/* -> dev -> staging -> main."
+      echo "Override (solo big update): git push --no-verify"; exit 1
+    fi
+  done
+done
+exit 0

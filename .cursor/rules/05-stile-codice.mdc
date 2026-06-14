@@ -1,0 +1,12 @@
+---
+description: PSR-12/Pint per PHP, convenzioni React/Inertia, niente dd()/console.log
+globs: backend/**,modules/**
+alwaysApply: false
+---
+
+# Stile codice
+
+- PHP: PSR-12, formattazione con Laravel Pint (`./vendor/bin/pint`)
+- React/Inertia per pagine nuove; Blade/Livewire per il resto
+- Niente `dd()`, `dump()`, `console.log()` nei commit
+- Nomi classi/file in PascalCase (PHP), camelCase (JS/TS)
